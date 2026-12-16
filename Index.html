@@ -1,0 +1,1090 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OVEXA COMMERCE | Creative Services for Students</title>
+<meta name="description" content="Art work, graphic design, Amazon listing design, websites and 3D renders for students, at prices that fit a student budget.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F6F3EE;
+  --white:#FFFFFF;
+  --ink:#16161D;
+  --muted:#6A6A74;
+  --line:#E6E1D8;
+  --coral:#FF5B3A;
+  --coral-soft:#FFE6DF;
+  --cobalt:#3556F5;
+  --cobalt-soft:#E3E9FF;
+  --mint:#20C490;
+  --mint-soft:#DDF7EC;
+  --sun:#FFC83D;
+  --sun-soft:#FFF4D1;
+  --radius:18px;
+  --shadow:0 2px 6px rgba(22,22,29,.05),0 14px 34px rgba(22,22,29,.08);
+  --ease:cubic-bezier(.2,.7,.2,1);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',system-ui,-apple-system,"Segoe UI",Arial,sans-serif;background:var(--paper);color:var(--ink);line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+h1,h2,h3,h4{font-weight:700;line-height:1.15;letter-spacing:-.02em}
+p{color:var(--muted)}
+svg.i{width:22px;height:22px;flex-shrink:0;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+/* Ink trail cursor, mouse devices only */
+#ink{position:fixed;top:0;left:0;width:100vw;height:100vh;pointer-events:none;z-index:9998;display:none}
+.cur-label{position:fixed;top:0;left:0;z-index:9999;pointer-events:none;display:none;opacity:0;transform:translate(-50%,-50%) scale(.6);background:var(--ink);color:#fff;font-size:.72rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:9px 16px;border-radius:999px;white-space:nowrap;transition:transform .35s var(--ease),opacity .25s}
+.cur-label.on{opacity:1;transform:translate(-50%,-50%) scale(1)}
+@media (hover:hover) and (pointer:fine){
+  body.has-cursor,body.has-cursor a,body.has-cursor button,body.has-cursor .card,body.has-cursor .work{cursor:none}
+  body.has-cursor #ink{display:block}
+  body.has-cursor .cur-label{display:block}
+}
+.btn{transition:transform .35s var(--ease),background .3s,color .3s,box-shadow .3s}
+
+/* Header */
+header{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;justify-content:space-between;align-items:center;gap:24px;padding:16px 6%;background:rgba(246,243,238,.9);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.logo{font-weight:800;font-size:1.15rem;letter-spacing:.5px;white-space:nowrap;display:flex;align-items:center;gap:10px}
+.logo .mark{width:30px;height:30px;border-radius:9px;background:var(--coral);display:grid;place-items:center;color:#fff;font-size:.9rem}
+.logo span{font-weight:500;color:var(--muted)}
+nav{display:flex;gap:6px;align-items:center}
+nav a{font-size:.9rem;font-weight:500;color:var(--ink);padding:9px 14px;border-radius:999px;transition:background .25s,color .25s;white-space:nowrap}
+nav a:hover{background:var(--white)}
+nav a.active{background:var(--ink);color:#fff}
+nav a.pill{background:var(--coral);color:#fff;margin-left:6px}
+nav a.pill:hover{background:var(--ink)}
+.menu-btn{display:none;background:var(--white);border:1px solid var(--line);width:44px;height:44px;border-radius:12px;align-items:center;justify-content:center;cursor:pointer;color:var(--ink)}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;white-space:nowrap;padding:15px 28px;border-radius:999px;font-size:.95rem;font-weight:600;border:2px solid transparent;transition:transform .3s var(--ease),background .3s,color .3s,box-shadow .3s;cursor:pointer;font-family:inherit}
+.btn:hover{transform:translateY(-2px)}
+.btn svg.i{width:18px;height:18px}
+.btn-coral{background:var(--coral);color:#fff;box-shadow:0 10px 24px rgba(255,91,58,.3)}
+.btn-coral:hover{box-shadow:0 14px 30px rgba(255,91,58,.4)}
+.btn-ink{background:var(--ink);color:#fff}
+.btn-ink:hover{background:#2b2b36}
+.btn-line{background:var(--white);color:var(--ink);border-color:var(--line)}
+.btn-line:hover{border-color:var(--ink)}
+.btn-block{width:100%}
+
+/* Views */
+.view{display:none}
+.view.active{display:block;animation:in .5s var(--ease)}
+@keyframes in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+/* Hero */
+.hero{min-height:88vh;display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:56px;padding:130px 7% 80px;position:relative}
+.hero.short{min-height:auto;padding-bottom:40px}
+.tag{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;background:var(--white);border:1px solid var(--line);font-size:.82rem;font-weight:600;color:var(--ink);margin-bottom:24px}
+.tag b{width:8px;height:8px;border-radius:50%;background:var(--mint);display:inline-block}
+.hero h1{font-size:clamp(2.6rem,5.2vw,4.6rem);margin-bottom:22px}
+.hero h1 mark{background:linear-gradient(transparent 62%,var(--sun) 62%);color:inherit;padding:0 4px}
+.lead{font-size:1.08rem;max-width:540px;margin-bottom:34px}
+.actions{display:flex;gap:14px;flex-wrap:wrap}
+.perks{display:flex;gap:26px;flex-wrap:wrap;margin-top:40px;font-size:.9rem;font-weight:500;color:var(--ink)}
+.perks span{display:inline-flex;align-items:center;gap:8px}
+.perks svg.i{width:18px;height:18px;color:var(--mint)}
+
+/* 3D stage */
+.stage{position:relative;height:460px;perspective:1000px}
+.obj{position:absolute;left:50%;top:50%;transform-style:preserve-3d}
+
+/* 1. Cube, multicolour faces (home hero) */
+.cube{width:170px;height:170px;margin:-85px 0 0 -85px;animation:spin 14s linear infinite}
+.cube i{position:absolute;inset:0;border-radius:14px;background:var(--coral);opacity:.92;box-shadow:inset 0 0 0 2px rgba(255,255,255,.25)}
+.cube i:nth-child(2){background:var(--sun)}
+.cube i:nth-child(3){background:var(--cobalt)}
+.cube i:nth-child(4){background:var(--mint)}
+.cube i:nth-child(5){background:#FF8A6B}
+.cube i:nth-child(6){background:#7D93FF}
+.cube i:nth-child(1){transform:translateZ(85px)}
+.cube i:nth-child(2){transform:rotateY(90deg) translateZ(85px)}
+.cube i:nth-child(3){transform:rotateY(180deg) translateZ(85px)}
+.cube i:nth-child(4){transform:rotateY(-90deg) translateZ(85px)}
+.cube i:nth-child(5){transform:rotateX(90deg) translateZ(85px)}
+.cube i:nth-child(6){transform:rotateX(-90deg) translateZ(85px)}
+@keyframes spin{from{transform:rotateX(-16deg) rotateY(0)}to{transform:rotateX(-16deg) rotateY(360deg)}}
+
+/* 2. Rings, cobalt, sun and mint (why section) */
+.rings{width:230px;height:230px;margin:-115px 0 0 -115px;animation:spin2 16s linear infinite}
+.rings i{position:absolute;inset:0;border-radius:50%;border:14px solid var(--cobalt);opacity:.85}
+.rings i:nth-child(2){border-color:var(--sun);opacity:.9}
+.rings i:nth-child(3){border-color:var(--mint);opacity:.85}
+.rings i:nth-child(1){transform:rotateX(70deg)}
+.rings i:nth-child(2){transform:rotateY(70deg)}
+.rings i:nth-child(3){transform:rotateX(20deg) rotateY(20deg)}
+@keyframes spin2{from{transform:rotateY(0) rotateX(15deg)}to{transform:rotateY(360deg) rotateX(15deg)}}
+
+/* 3. Perspective grid floor (web development) */
+.floor{width:340px;height:340px;margin:-170px 0 0 -170px;transform:rotateX(64deg);background:
+  linear-gradient(var(--cobalt) 2px,transparent 2px) 0 0/44px 44px,
+  linear-gradient(90deg,var(--cobalt) 2px,transparent 2px) 0 0/44px 44px;
+  border-radius:18px;animation:drift 6s linear infinite;
+  -webkit-mask-image:radial-gradient(circle,#000 45%,transparent 72%);mask-image:radial-gradient(circle,#000 45%,transparent 72%)}
+@keyframes drift{from{background-position:0 0,0 0}to{background-position:0 44px,44px 0}}
+
+/* 4. Diamond, mint to cobalt (Amazon) */
+.diamond{width:150px;height:150px;margin:-75px 0 0 -75px;border-radius:26px;background:linear-gradient(135deg,var(--mint),var(--cobalt));box-shadow:0 24px 50px rgba(53,86,245,.3);animation:pulse 5s ease-in-out infinite}
+@keyframes pulse{0%,100%{transform:rotate(45deg) scale(1)}50%{transform:rotate(45deg) scale(1.07)}}
+
+/* 5. Orb, coral to sun (3D projects) */
+.orb{width:210px;height:210px;margin:-105px 0 0 -105px;border-radius:50%;background:radial-gradient(circle at 30% 28%,#FFF6D6 0%,#FFC83D 22%,#FF5B3A 62%,#B8321A 100%);box-shadow:0 30px 60px rgba(255,91,58,.35),inset -14px -18px 40px rgba(120,20,0,.25);animation:float 6s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-18px)}}
+
+/* ===== Animated scenes ===== */
+svg.brand{fill:currentColor;stroke:none}
+.scene{position:relative;width:100%;max-width:440px;height:440px}
+.scene *{box-sizing:border-box}
+@media (max-width:1000px){.scene{height:330px;max-width:360px}}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+
+/* Hand holding a phone, website scrolling on screen */
+.hand-scene{animation:handMove 6s ease-in-out infinite}
+@keyframes handMove{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-14px) rotate(2deg)}}
+.phone{position:absolute;left:50%;top:14px;width:200px;height:370px;margin-left:-100px;background:#16161D;border-radius:34px;padding:11px;box-shadow:0 30px 60px rgba(22,22,29,.28);z-index:1}
+.screen{position:relative;width:100%;height:100%;border-radius:25px;overflow:hidden;background:#fff}
+.reel{animation:reel 16s linear infinite}
+@keyframes reel{from{transform:translateY(0)}to{transform:translateY(-50%)}}
+.pg{padding:14px 12px 10px}
+.pnav{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.pnav b{width:44px;height:8px;border-radius:4px;background:var(--ink)}
+.pnav span{width:16px;height:8px;border-radius:4px;background:var(--line)}
+.phero{background:var(--coral);border-radius:14px;padding:16px 14px;margin-bottom:10px}
+.phero i{display:block;height:8px;border-radius:4px;background:#fff;margin-bottom:7px}
+.phero i:nth-child(2){width:72%}
+.phero i:nth-child(3){width:50%;margin-bottom:12px}
+.phero em{display:block;width:70px;height:20px;border-radius:10px;background:var(--ink)}
+.pgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
+.pgrid div{height:64px;border-radius:12px;background:var(--cobalt)}
+.pgrid div:nth-child(2){background:var(--sun)}
+.pgrid div:nth-child(3){background:var(--mint)}
+.pgrid div:nth-child(4){background:#FF8A6B}
+.plist i{display:block;height:8px;border-radius:4px;background:var(--line);margin-bottom:8px}
+.plist i:nth-child(2){width:80%}
+.plist i:nth-child(3){width:60%;margin-bottom:12px}
+.hand-svg{position:absolute;left:50%;bottom:-6px;width:300px;height:230px;margin-left:-150px;z-index:2;overflow:visible}
+
+/* Easel with canvas being painted */
+.easel-scene::after{content:"";position:absolute;left:50%;bottom:22px;width:280px;height:22px;margin-left:-140px;border-radius:50%;background:rgba(22,22,29,.14);filter:blur(5px)}
+.easel{position:absolute;left:50%;top:40px;width:300px;height:380px;margin-left:-150px;animation:sway 12s ease-in-out infinite}
+@keyframes sway{0%,100%{transform:rotateY(-10deg)}50%{transform:rotateY(10deg)}}
+.board{position:absolute;left:20px;top:0;width:260px;height:200px;background:#FFFDF8;border:12px solid #D9B98C;border-radius:4px;box-shadow:0 24px 40px rgba(22,22,29,.18)}
+.board svg{width:100%;height:100%;display:block}
+.stroke{fill:none;stroke-width:9;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;animation:paint 10s ease-in-out infinite}
+.s2{animation-delay:2.5s}
+.s3{animation-delay:5s}
+@keyframes paint{0%{stroke-dashoffset:1;opacity:1}35%{stroke-dashoffset:0;opacity:1}85%{stroke-dashoffset:0;opacity:1}95%,100%{stroke-dashoffset:0;opacity:0}}
+.dab{transform-box:fill-box;transform-origin:center;animation:dab 10s infinite}
+@keyframes dab{0%,55%{transform:scale(0)}65%{transform:scale(1.15)}72%,85%{transform:scale(1)}95%,100%{transform:scale(0)}}
+.tray{position:absolute;left:30px;top:226px;width:240px;height:12px;border-radius:6px;background:#A87B4A}
+.leg{position:absolute;top:236px;width:10px;height:150px;border-radius:5px;background:#A87B4A;transform-origin:50% 0}
+.leg.l1{left:60px;transform:rotate(14deg)}
+.leg.l2{left:240px;transform:rotate(-14deg)}
+.leg.l3{left:145px;top:240px;height:136px;background:#8C6539}
+
+/* Photoshop style layout building a poster */
+.ps-win{position:absolute;left:0;right:0;top:20px;bottom:20px;background:#fff;border-radius:16px;box-shadow:0 30px 60px rgba(22,22,29,.16);overflow:hidden;animation:floaty 7s ease-in-out infinite}
+.ps-bar{height:34px;background:#F0EDE7;display:flex;align-items:center;gap:7px;padding:0 14px}
+.ps-bar i{width:10px;height:10px;border-radius:50%;background:#D6D1C7}
+.ps-bar i:nth-child(1){background:#FF8A6B}
+.ps-bar span{margin-left:12px;font-size:.72rem;color:var(--muted);font-weight:600}
+.ps-body{display:grid;grid-template-columns:42px 1fr 96px;height:calc(100% - 34px)}
+.ps-tools{background:#F7F5F1;border-right:1px solid var(--line);padding:12px 9px;display:flex;flex-direction:column;gap:10px}
+.ps-tools b{width:24px;height:24px;border-radius:7px;background:#DCD7CE}
+.ps-tools b.on{background:var(--cobalt)}
+.ps-canvas{position:relative;background:#ECE9E3;overflow:hidden}
+.ps-art{position:absolute;left:10%;top:10%;width:80%;height:80%;background:#fff;box-shadow:0 6px 18px rgba(0,0,0,.08)}
+.ps-box{position:absolute;left:12%;top:16%;width:60%;height:46%;border-radius:14px;background:linear-gradient(135deg,var(--coral),var(--sun));animation:grow 8s ease-in-out infinite}
+@keyframes grow{0%{transform:scale(0)}25%,80%{transform:scale(1)}95%,100%{transform:scale(0)}}
+.ps-dot{position:absolute;right:12%;bottom:14%;width:40px;height:40px;border-radius:50%;background:var(--cobalt);animation:grow 8s ease-in-out infinite 1.2s}
+.ps-text{position:absolute;left:12%;top:70%;display:grid;gap:8px}
+.ps-text span{display:block;height:9px;border-radius:5px;background:var(--ink);width:0;animation:type 8s steps(12) infinite 2s}
+.ps-text span:nth-child(2){height:7px;background:var(--muted);animation-delay:3s}
+@keyframes type{0%{width:0}30%,85%{width:62%}95%,100%{width:0}}
+.ps-cursor{position:absolute;width:0;height:0;border-left:8px solid transparent;border-right:8px solid transparent;border-bottom:14px solid var(--ink);animation:pscur 8s ease-in-out infinite}
+@keyframes pscur{0%{left:20%;top:80%}30%{left:58%;top:30%}60%{left:44%;top:62%}85%{left:70%;top:72%}100%{left:20%;top:80%}}
+.ps-layers{background:#F7F5F1;border-left:1px solid var(--line);padding:12px 8px;display:flex;flex-direction:column;gap:9px}
+.ps-layers p{height:22px;border-radius:6px;background:#E6E2DA}
+.ps-layers p.la{background:var(--coral-soft);box-shadow:inset 3px 0 0 var(--coral)}
+
+/* Amazon listing coming together */
+.amz-card{position:absolute;left:0;right:0;top:10px;bottom:10px;background:#fff;border-radius:18px;box-shadow:0 24px 50px rgba(22,22,29,.12);padding:18px;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto auto 1fr;gap:14px;animation:floaty 7s ease-in-out infinite}
+.amz-main{grid-column:1;grid-row:1;position:relative;background:#F4F1EB;border-radius:14px;display:grid;place-items:center;min-height:190px}
+.amz-prod{width:86px;height:130px;border-radius:22px 22px 30px 30px;background:linear-gradient(180deg,var(--cobalt),#1F3BC4);position:relative;animation:bob2 4s ease-in-out infinite}
+.amz-prod::before{content:"";position:absolute;left:50%;top:-14px;width:36px;height:16px;margin-left:-18px;border-radius:6px;background:var(--sun)}
+@keyframes bob2{50%{transform:translateY(-8px)}}
+.amz-tag{position:absolute;left:10px;top:10px;background:var(--mint);color:#fff;font-size:.68rem;font-weight:700;padding:5px 9px;border-radius:999px}
+.amz-thumbs{grid-column:1;grid-row:2;display:flex;gap:8px}
+.amz-thumbs i{flex:1;height:38px;border-radius:10px;background:#EFEBE4;border:2px solid transparent;animation:thumb 9s infinite}
+.amz-thumbs .t2{animation-delay:3s}
+.amz-thumbs .t3{animation-delay:6s}
+@keyframes thumb{0%,30%{border-color:var(--coral);background:#FFE6DF}35%,100%{border-color:transparent;background:#EFEBE4}}
+.amz-info{grid-column:2;grid-row:1/3;display:flex;flex-direction:column;gap:10px}
+.ln{display:block;height:10px;border-radius:5px;background:var(--ink)}
+.ln.w1{width:92%}
+.ln.w2{width:62%;background:var(--line)}
+.amz-stars{display:flex;gap:5px}
+.amz-stars i{width:14px;height:14px;border-radius:4px;background:var(--sun)}
+.amz-price{display:block;width:50%;height:18px;border-radius:9px;background:var(--coral);animation:pop2 9s infinite}
+@keyframes pop2{0%,10%{transform:scale(.6);opacity:0}20%,85%{transform:scale(1);opacity:1}95%,100%{transform:scale(.6);opacity:0}}
+.amz-info ul{list-style:none;display:grid;gap:8px}
+.amz-info li{height:8px;border-radius:4px;background:var(--line);animation:bullet 9s infinite}
+.amz-info li:nth-child(1){width:95%;animation-delay:.4s}
+.amz-info li:nth-child(2){width:80%;animation-delay:.8s}
+.amz-info li:nth-child(3){width:70%;animation-delay:1.2s}
+@keyframes bullet{0%{opacity:0;transform:translateX(-12px)}12%,88%{opacity:1;transform:none}100%{opacity:0}}
+.amz-cart{display:block;margin-top:auto;height:36px;border-radius:999px;background:var(--ink);animation:cartpulse 9s infinite}
+@keyframes cartpulse{0%,60%,100%{transform:scale(1)}70%{transform:scale(.96)}80%{transform:scale(1.03)}}
+
+/* Website UI/UX: wireframe becomes a finished design */
+.ux-win{position:absolute;left:0;right:0;top:20px;bottom:20px;background:#fff;border-radius:16px;box-shadow:0 30px 60px rgba(22,22,29,.15);overflow:hidden;animation:floaty 7s ease-in-out infinite}
+.ux-bar{height:32px;background:#F0EDE7;display:flex;align-items:center;gap:7px;padding:0 12px}
+.ux-bar i{width:9px;height:9px;border-radius:50%;background:#D6D1C7}
+.ux-page{padding:14px;display:grid;gap:12px}
+.ux-nav{display:flex;align-items:center;gap:10px;height:26px}
+.ux-nav b{width:30px;height:12px;border-radius:4px;background:#E7E3DC;animation:paintui 9s infinite}
+.ux-nav span{width:34px;height:8px;border-radius:4px;background:#E7E3DC}
+.ux-hero{border-radius:14px;padding:18px;display:grid;gap:9px;background:#F6F3EE}
+.ux-h1{height:14px;width:75%;border-radius:6px;background:#E7E3DC;animation:paintui 9s infinite}
+.ux-h2{height:8px;width:55%;border-radius:4px;background:#E7E3DC}
+.ux-cta{width:90px;height:26px;border-radius:999px;background:#E7E3DC;animation:paintui 9s infinite,ctaclick 9s infinite}
+.ux-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.ux-cards div{height:80px;border-radius:12px;background:#E7E3DC;animation:paintui 9s infinite}
+.ux-cards div:nth-child(2){animation-delay:.3s}
+.ux-cards div:nth-child(3){animation-delay:.6s}
+@keyframes paintui{0%,18%{background-color:#E7E3DC}40%,90%{background-color:var(--c)}100%{background-color:#E7E3DC}}
+@keyframes ctaclick{0%,55%,100%{transform:scale(1)}60%{transform:scale(.9)}66%{transform:scale(1.04)}72%{transform:scale(1)}}
+.ux-row{display:flex;align-items:center;gap:10px}
+.ux-tog{width:44px;height:24px;border-radius:999px;background:#E7E3DC;position:relative;animation:togbg 9s infinite}
+.ux-tog span{position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.2);animation:knob 9s infinite}
+@keyframes togbg{0%,45%{background-color:#E7E3DC}55%,90%{background-color:var(--mint)}100%{background-color:#E7E3DC}}
+@keyframes knob{0%,45%{left:3px}55%,90%{left:23px}100%{left:3px}}
+.ux-bar2{height:10px;flex:1;border-radius:5px;background:#E7E3DC}
+.ux-cur{position:absolute;width:0;height:0;border-left:9px solid transparent;border-right:9px solid transparent;border-bottom:16px solid var(--ink);transform:rotate(-28deg);animation:uxcur 9s ease-in-out infinite}
+@keyframes uxcur{0%{left:82%;top:82%}40%,62%{left:30%;top:62%}100%{left:82%;top:82%}}
+
+/* Blender style modelling view, object builds step by step */
+.bl-win{position:absolute;left:0;right:0;top:20px;bottom:20px;background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 30px 60px rgba(22,22,29,.15);display:grid;grid-template-columns:1fr 56px;grid-template-rows:34px 1fr 30px;animation:floaty 7s ease-in-out infinite}
+.bl-top{grid-column:1/-1;background:#F0EDE7;display:flex;align-items:center;gap:6px;padding:0 12px;font-size:.7rem;font-weight:600;color:var(--muted)}
+.bl-top span{padding:6px 10px;border-radius:8px}
+.bl-top span.on{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.bl-view{position:relative;overflow:hidden;background-color:#fff;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:24px 24px}
+.bl-view svg{position:absolute;left:0;top:0;width:100%;height:100%}
+.bl-faces polygon{opacity:0;animation:faceIn 9s infinite}
+.bl-faces .f1{fill:var(--coral)}
+.bl-faces .f2{fill:var(--sun)}
+.bl-faces .f3{fill:var(--cobalt)}
+@keyframes faceIn{0%,38%{opacity:0}48%,88%{opacity:.85}96%,100%{opacity:0}}
+.bl-edges line{stroke:var(--ink);stroke-width:2.4;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;animation:drawE 9s infinite}
+@keyframes drawE{0%{stroke-dashoffset:1;opacity:1}30%{stroke-dashoffset:0;opacity:1}88%{stroke-dashoffset:0;opacity:1}96%,100%{stroke-dashoffset:0;opacity:0}}
+.bl-side{background:#F7F5F1;border-left:1px solid var(--line);display:flex;flex-direction:column;gap:10px;padding:12px 10px}
+.bl-side i{height:8px;border-radius:4px;background:#E2DDD4}
+.bl-side i:nth-child(1){background:var(--coral)}
+.bl-side i:nth-child(3){background:var(--cobalt)}
+.bl-time{grid-column:1/-1;background:#F0EDE7;position:relative}
+.bl-head{position:absolute;top:0;bottom:0;width:2px;background:var(--coral);animation:play 9s linear infinite}
+@keyframes play{from{left:0}to{left:100%}}
+
+/* Sections */
+.block{padding:96px 7%}
+.block.white{background:var(--white)}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap;margin-bottom:52px}
+.head h2{font-size:clamp(2rem,3.4vw,2.9rem)}
+.head p{max-width:420px}
+.kicker{font-size:.82rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--coral);margin-bottom:12px}
+
+/* Cards */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:22px}
+.card{position:relative;background:var(--white);border-radius:var(--radius);padding:34px 30px;box-shadow:var(--shadow);display:flex;flex-direction:column;transition:transform .4s var(--ease),box-shadow .4s}
+.card:hover{transform:translateY(-6px);box-shadow:0 2px 6px rgba(22,22,29,.05),0 24px 50px rgba(22,22,29,.12)}
+.ico{width:56px;height:56px;border-radius:16px;display:grid;place-items:center;margin-bottom:22px}
+.ico svg.i{width:26px;height:26px}
+.ico.c1{background:var(--coral-soft);color:var(--coral)}
+.ico.c2{background:var(--cobalt-soft);color:var(--cobalt)}
+.ico.c3{background:var(--mint-soft);color:#12906A}
+.ico.c4{background:var(--sun-soft);color:#B07F00}
+.card h3{font-size:1.2rem;margin-bottom:10px}
+.card p{font-size:.95rem;margin-bottom:24px;flex-grow:1}
+.link{font-weight:600;font-size:.92rem;display:inline-flex;align-items:center;gap:8px;color:var(--ink)}
+.link svg.i{width:17px;height:17px;transition:transform .3s}
+.card:hover .link svg.i{transform:translateX(4px)}
+
+/* Portfolio */
+.works{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:22px}
+.work{position:relative;aspect-ratio:4/5;border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)}
+.work .thumb{position:absolute;inset:0;background:var(--g,linear-gradient(135deg,#FF5B3A,#FFC83D));transition:transform .7s var(--ease)}
+.work .thumb::after{content:attr(data-label);position:absolute;left:24px;top:24px;background:rgba(255,255,255,.92);color:var(--ink);font-size:.78rem;font-weight:700;padding:6px 12px;border-radius:999px}
+.work .info{position:absolute;left:14px;right:14px;bottom:14px;padding:18px 20px;background:var(--white);border-radius:14px;box-shadow:0 8px 24px rgba(0,0,0,.12)}
+.work .info small{display:block;color:var(--coral);font-size:.75rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;margin-bottom:2px}
+.work h4{font-size:1rem;color:var(--ink)}
+.work:hover .thumb{transform:scale(1.05)}
+
+/* What we do: image cards */
+.svc-grid{display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:minmax(370px,auto);gap:20px}
+.svc{position:relative;isolation:isolate;overflow:hidden;border-radius:24px;min-height:370px;display:flex;flex-direction:column;justify-content:flex-end;color:#fff;background:var(--ink);box-shadow:var(--shadow);transition:transform .6s var(--ease),box-shadow .6s}
+.svc:hover{transform:translateY(-6px);box-shadow:0 28px 60px rgba(22,22,29,.25)}
+.svc-media{position:absolute;inset:0;background:var(--g,linear-gradient(135deg,var(--coral),var(--sun)))}
+.svc-media img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 1.4s var(--ease)}
+.svc:hover .svc-media img{transform:scale(1.06)}
+.shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(22,22,29,.04) 25%,rgba(22,22,29,.88))}
+.svc::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(320px circle at var(--mx,50%) var(--my,0%),rgba(255,255,255,.18),transparent 50%);opacity:0;transition:opacity .4s}
+.svc:hover::after{opacity:1}
+.ico-top{position:absolute;top:24px;left:24px;width:58px;height:58px;border-radius:16px;display:grid;place-items:center;background:rgba(255,255,255,.22);border:1px solid rgba(255,255,255,.35);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:#fff;transition:transform .6s var(--ease)}
+.svc:hover .ico-top{transform:rotate(-8deg) scale(1.08)}
+.ico-top svg{width:27px;height:27px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.svc .body{position:relative;padding:30px}
+.svc h3{font-size:1.3rem;margin-bottom:8px}
+.svc p{color:rgba(255,255,255,.86);font-size:.94rem;margin-bottom:18px}
+.svc .go{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:.92rem;color:#fff}
+.svc .go svg.i{width:17px;height:17px;transition:transform .4s var(--ease)}
+.svc:hover .go svg.i{transform:translateX(6px)}
+.svc-feature{grid-column:span 2}
+.svc-feature .body{padding:40px;max-width:560px}
+.svc-feature h3{font-size:2.2rem}
+.chip{display:inline-block;background:var(--sun);color:var(--ink);font-size:.74rem;font-weight:700;letter-spacing:.5px;text-transform:uppercase;padding:7px 12px;border-radius:999px;margin-bottom:16px}
+@media (max-width:1000px){
+  .svc-grid{grid-template-columns:1fr;grid-auto-rows:auto}
+  .svc{min-height:380px}
+  .svc-feature{grid-column:auto}
+}
+
+/* Steps */
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:22px}
+.step{background:var(--paper);border-radius:var(--radius);padding:30px 26px}
+.white .step{background:var(--paper)}
+.step .num{display:inline-grid;place-items:center;width:40px;height:40px;border-radius:12px;background:var(--ink);color:#fff;font-weight:700;font-size:.9rem;margin-bottom:18px}
+.step h4{font-size:1.05rem;margin-bottom:8px}
+.step p{font-size:.93rem}
+
+/* CTA band */
+.cta{margin:0 7% 96px;border-radius:26px;padding:70px 56px;background:var(--cobalt);color:#fff;display:grid;grid-template-columns:1.3fr auto;gap:30px;align-items:center;position:relative;overflow:hidden}
+.cta::before{content:"";position:absolute;width:360px;height:360px;border-radius:50%;background:rgba(255,255,255,.1);right:-120px;top:-150px}
+.cta h2{font-size:clamp(1.9rem,3.2vw,2.7rem);margin-bottom:12px;position:relative}
+.cta p{color:rgba(255,255,255,.85);position:relative}
+.cta .btn{position:relative;background:#fff;color:var(--cobalt)}
+.cta .btn:hover{background:var(--sun);color:var(--ink)}
+.cta .kicker{color:#FFE27A}
+
+/* Form */
+.form{max-width:700px;margin:0 auto;background:var(--white);border-radius:22px;padding:46px;box-shadow:var(--shadow)}
+.form form{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.form .full{grid-column:1/-1}
+.form input,.form select,.form textarea{width:100%;padding:15px 18px;background:var(--paper);color:var(--ink);border:2px solid transparent;border-radius:12px;font:inherit;font-size:.95rem;transition:border-color .2s,background .2s}
+.form input:focus,.form select:focus,.form textarea:focus{outline:none;border-color:var(--cobalt);background:var(--white)}
+.form textarea{min-height:130px;resize:vertical}
+
+/* Footer */
+footer{background:var(--ink);color:#B9B9C4;padding:64px 7% 30px;display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px}
+footer .logo{color:#fff;margin-bottom:14px}
+footer .logo span{color:#8F8FA0}
+footer p,footer li{font-size:.92rem;color:#B9B9C4}
+footer h5{font-size:.78rem;letter-spacing:1.5px;text-transform:uppercase;color:#fff;margin-bottom:16px}
+footer ul{list-style:none;display:grid;gap:10px}
+footer ul a:hover{color:var(--sun)}
+.copy{grid-column:1/-1;border-top:1px solid #2E2E3A;padding-top:22px;text-align:center;font-size:.82rem;color:#8F8FA0}
+
+.social{display:inline-flex;align-items:center;gap:10px}
+footer .social svg.i{width:18px;height:18px}
+
+/* Reveal, only when JS runs */
+.js .rv{opacity:0;transform:translateY(24px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.js .rv.show{opacity:1;transform:none}
+
+/* WhatsApp button */
+.wa{position:fixed;right:22px;bottom:22px;z-index:90;display:inline-flex;align-items:center;gap:10px;padding:14px 22px;border-radius:999px;background:#25D366;color:#fff;font-weight:600;font-size:.92rem;box-shadow:0 12px 28px rgba(37,211,102,.35);transition:transform .3s var(--ease)}
+.wa:hover{transform:translateY(-3px)}
+.wa svg.i{width:20px;height:20px}
+
+/* Responsive */
+@media (max-width:1000px){
+  nav{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:stretch;gap:4px;background:var(--paper);padding:14px 6%;border-bottom:1px solid var(--line)}
+  nav.open{display:flex}
+  nav a{padding:14px 16px;background:var(--white)}
+  nav a.pill{margin:6px 0 0;text-align:center}
+  .menu-btn{display:flex}
+  .hero{grid-template-columns:1fr;padding-top:120px;gap:10px}
+  .stage{height:330px}
+  .block{padding:76px 6%}
+  .cta{grid-template-columns:1fr;margin:0 5% 80px;padding:50px 28px}
+  footer{grid-template-columns:1fr;padding:50px 6% 30px}
+  .form{padding:30px 22px}
+  .form form{grid-template-columns:1fr}
+  .wa span{display:none}
+}
+@media (max-width:520px){
+  .actions .btn{width:100%}
+  .perks{flex-direction:column;gap:12px}
+}
+</style>
+</head>
+<body>
+
+<canvas id="ink"></canvas>
+<div class="cur-label" id="curLabel"></div>
+
+<header>
+  <a href="#home" class="logo"><span class="mark">O</span>OVEXA <span>COMMERCE</span></a>
+  <button class="menu-btn" id="menuBtn" aria-label="Open menu">
+    <svg class="i" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+  </button>
+  <nav id="nav">
+    <a href="#home" data-route="home">Home</a>
+    <a href="#art" data-route="art">Art Work</a>
+    <a href="#design" data-route="design">Design</a>
+    <a href="#amazon" data-route="amazon">Amazon</a>
+    <a href="#web" data-route="web">Websites</a>
+    <a href="#3d" data-route="3d">3D</a>
+    <a href="#contact" class="pill">Get a quote</a>
+  </nav>
+</header>
+
+<!-- ============ HOME ============ -->
+<main class="view active" id="view-home">
+  <section class="hero">
+    <div>
+      <div class="tag"><b></b> Now taking student projects</div>
+      <h1>Good work for your project, <mark>at a student price.</mark></h1>
+      <p class="lead">Art, graphic design, Amazon listings, websites and 3D renders. We handle the work so you can focus on submitting on time.</p>
+      <div class="actions">
+        <a href="#contact" class="btn btn-coral">Start your project
+          <svg class="i" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+        <a href="#design" class="btn btn-line">See our work</a>
+      </div>
+      <div class="perks">
+        <span><svg class="i" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>Student rates</span>
+        <span><svg class="i" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>Quick turnaround</span>
+        <span><svg class="i" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>Revisions included</span>
+      </div>
+    </div>
+    <div class="stage">
+      <div class="scene hand-scene" role="img" aria-label="A hand holding a phone with a website scrolling on the screen">
+        <div class="phone">
+          <div class="screen">
+            <div class="reel">
+              <div class="pg">
+                <div class="pnav"><b></b><span></span><span></span></div>
+                <div class="phero"><i></i><i></i><i></i><em></em></div>
+                <div class="pgrid"><div></div><div></div><div></div><div></div></div>
+                <div class="plist"><i></i><i></i><i></i><i></i></div>
+              </div>
+              <div class="pg">
+                <div class="pnav"><b></b><span></span><span></span></div>
+                <div class="phero"><i></i><i></i><i></i><em></em></div>
+                <div class="pgrid"><div></div><div></div><div></div><div></div></div>
+                <div class="plist"><i></i><i></i><i></i><i></i></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="head rv">
+      <div>
+        <div class="kicker">What we do</div>
+        <h2>Five services, one studio</h2>
+      </div>
+      <p>Choose a service to see examples and pricing. Art work can also be done in person in Rawalpindi.</p>
+    </div>
+    <div class="svc-grid">
+      <a href="#design" class="svc svc-feature rv" style="--g:linear-gradient(135deg,#FF5B3A,#FFC83D 55%,#3556F5)">
+        <div class="svc-media"><img src="images/graphic-design.jpg" alt="Graphic design sample" onerror="this.remove()"></div>
+        <div class="shade"></div>
+        <div class="ico-top"><svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></div>
+        <div class="body">
+          <span class="chip">Most requested</span>
+          <h3>Graphic design</h3>
+          <p>Posters, social media posts and brand kits that look sharp in print and on screen.</p>
+          <span class="go">View service <svg class="i" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+        </div>
+      </a>
+      <a href="#art" class="svc  rv" style="--g:linear-gradient(135deg,#FF5B3A,#FF8A6B)">
+        <div class="svc-media"><img src="images/art-work.jpg" alt="Art work sample" onerror="this.remove()"></div>
+        <div class="shade"></div>
+        <div class="ico-top"><svg viewBox="0 0 24 24"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18z"/></svg></div>
+        <div class="body">
+          
+          <h3>Art work</h3>
+          <p>Illustrations and canvas pieces for assignments, exhibitions and college projects.</p>
+          <span class="go">View service <svg class="i" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+        </div>
+      </a>
+      <a href="#amazon" class="svc  rv" style="--g:linear-gradient(135deg,#20C490,#3556F5)">
+        <div class="svc-media"><img src="images/amazon-listing.jpg" alt="Amazon listing sample" onerror="this.remove()"></div>
+        <div class="shade"></div>
+        <div class="ico-top"><svg viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg></div>
+        <div class="body">
+          
+          <h3>Amazon listings</h3>
+          <p>Main images, infographics and A+ banners that help shoppers understand the product.</p>
+          <span class="go">View service <svg class="i" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+        </div>
+      </a>
+      <a href="#web" class="svc  rv" style="--g:linear-gradient(135deg,#3556F5,#7D93FF)">
+        <div class="svc-media"><img src="images/websites.jpg" alt="Website sample" onerror="this.remove()"></div>
+        <div class="shade"></div>
+        <div class="ico-top"><svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div>
+        <div class="body">
+          
+          <h3>Websites</h3>
+          <p>WordPress, Shopify or custom code. Fast, mobile friendly and easy to update.</p>
+          <span class="go">View service <svg class="i" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+        </div>
+      </a>
+      <a href="#3d" class="svc  rv" style="--g:linear-gradient(135deg,#FFC83D,#FF5B3A)">
+        <div class="svc-media"><img src="images/3d-projects.jpg" alt="3D project sample" onerror="this.remove()"></div>
+        <div class="shade"></div>
+        <div class="ico-top"><svg viewBox="0 0 24 24"><path d="M12 2l9 5v10l-9 5-9-5V7z"/><path d="M3 7l9 5 9-5M12 12v10"/></svg></div>
+        <div class="body">
+          
+          <h3>Blender 3D</h3>
+          <p>Product models, renders and short animations for portfolios and presentations.</p>
+          <span class="go">View service <svg class="i" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <section class="block white">
+    <div class="head rv">
+      <div>
+        <div class="kicker">How it works</div>
+        <h2>Four steps, no surprises</h2>
+      </div>
+      <p>You always see the price and timeline before we start.</p>
+    </div>
+    <div class="steps">
+      <div class="step rv"><div class="num">1</div><h4>Send your brief</h4><p>Tell us the service, deadline and budget using the form below.</p></div>
+      <div class="step rv"><div class="num">2</div><h4>Get a quote</h4><p>We reply within 24 hours with a fixed price and delivery date.</p></div>
+      <div class="step rv"><div class="num">3</div><h4>We create</h4><p>You get previews along the way and can request changes.</p></div>
+      <div class="step rv"><div class="num">4</div><h4>Receive files</h4><p>Final files come in the format you need, ready to submit or upload.</p></div>
+    </div>
+  </section>
+
+  <div class="cta rv" style="margin-top:96px;">
+    <div>
+      <div class="kicker">Student offer</div>
+      <h2>Special rates for art and media students</h2>
+      <p>Limited time pricing for students in art, design and media. Send your project this week to lock in the rate.</p>
+    </div>
+    <a href="#contact" class="btn">Claim the offer</a>
+  </div>
+
+  <section class="block" id="contact" style="padding-top:40px;">
+    <div class="head rv" style="justify-content:center;text-align:center;margin-bottom:36px;">
+      <div style="margin:0 auto;">
+        <div class="kicker">Get in touch</div>
+        <h2>Tell us about your project</h2>
+        <p style="margin:10px auto 0;">We reply within 24 hours.</p>
+      </div>
+    </div>
+    <div class="form rv">
+      <form id="contactForm">
+        <input type="text" name="name" placeholder="Full name" required>
+        <input type="email" name="email" placeholder="Email address" required>
+        <input type="tel" name="phone" placeholder="Phone number" required>
+        <select name="service" required>
+          <option value="">Select a service</option>
+          <option>Art work</option>
+          <option>Graphic design</option>
+          <option>Amazon listing</option>
+          <option>Website</option>
+          <option>Blender 3D</option>
+          <option>Other</option>
+        </select>
+        <textarea name="details" class="full" placeholder="Project details, deadline and budget"></textarea>
+        <button type="submit" class="btn btn-coral btn-block full">Send request</button>
+      </form>
+    </div>
+  </section>
+</main>
+
+<!-- ============ ART WORK ============ -->
+<main class="view" id="view-art">
+  <section class="hero short">
+    <div class="rv">
+      <div class="kicker">Service 01</div>
+      <h1>Art work, made by hand.</h1>
+      <p class="lead">Illustrations, canvas paintings and visual pieces for assignments, exhibitions and college projects. In person in Rawalpindi, or send your reference and we will work remotely.</p>
+      <div class="actions">
+        <a href="#contact" class="btn btn-coral">Request this service
+          <svg class="i" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+        <a href="#portfolio-art" class="btn btn-line">See samples</a>
+      </div>
+    </div>
+    <div class="stage">
+      <div class="scene easel-scene" role="img" aria-label="An easel with a canvas being painted">
+        <div class="easel">
+          <div class="board">
+            <svg viewBox="0 0 240 160" aria-hidden="true">
+              <path class="stroke" pathLength="1" d="M18 130 C50 30 100 30 120 100 S190 150 222 36" stroke="#FF5B3A"/>
+              <path class="stroke s2" pathLength="1" d="M26 92 C70 120 100 48 150 80 S200 110 218 70" stroke="#FFC83D"/>
+              <path class="stroke s3" pathLength="1" d="M34 34 L206 34" stroke="#3556F5"/>
+              <circle class="dab" cx="170" cy="128" r="16" fill="#20C490"/>
+            </svg>
+          </div>
+          <span class="tray"></span>
+          <span class="leg l1"></span><span class="leg l2"></span><span class="leg l3"></span>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="block">
+    <div class="head rv"><div><div class="kicker">Options</div><h2>What we can make</h2></div><p>Pick the medium that suits your assignment.</p></div>
+    <div class="grid">
+      <div class="card rv"><div class="ico c1"><svg class="i" viewBox="0 0 24 24"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18z"/></svg></div><h3>Illustration</h3><p>Pencil, ink and watercolour pieces for coursework and personal portfolios.</p></div>
+      <div class="card rv"><div class="ico c2"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 15l5-5 4 4 3-3 6 6"/></svg></div><h3>Canvas painting</h3><p>Acrylic and mixed media on canvas, sized to your requirement.</p></div>
+      <div class="card rv"><div class="ico c3"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18"/></svg></div><h3>Project pieces</h3><p>Mood boards, concept art and physical prototypes for media projects.</p></div>
+    </div>
+  </section>
+  <section class="block white" id="portfolio-art">
+    <div class="head rv"><div><div class="kicker">Samples</div><h2>Selected work</h2></div><p>Replace these with your own photos.</p></div>
+    <div class="works">
+      <div class="work rv" style="--g:linear-gradient(135deg,#FF5B3A,#FF8A6B)"><div class="thumb" data-label="Illustration"></div><div class="info"><small>Illustration</small><h4>Figure study series</h4></div></div>
+      <div class="work rv" style="--g:linear-gradient(135deg,#FFC83D,#FF9F43)"><div class="thumb" data-label="Canvas"></div><div class="info"><small>Canvas</small><h4>Golden hour landscape</h4></div></div>
+      <div class="work rv" style="--g:linear-gradient(135deg,#20C490,#3556F5)"><div class="thumb" data-label="Mixed media"></div><div class="info"><small>Mixed media</small><h4>Urban textures</h4></div></div>
+    </div>
+  </section>
+  <div class="cta rv"><div><h2>Have a piece in mind?</h2><p>Send your brief and we will confirm a price and timeline within 24 hours.</p></div><a href="#contact" class="btn">Get a quote</a></div>
+</main>
+
+<!-- ============ GRAPHIC DESIGN ============ -->
+<main class="view" id="view-design">
+  <section class="hero short">
+    <div class="rv">
+      <div class="kicker">Service 02</div>
+      <h1>Graphic design that stops the scroll.</h1>
+      <p class="lead">Posters, social media posts, event visuals and brand identity. Every file is delivered in print ready and web ready formats.</p>
+      <div class="actions">
+        <a href="#contact" class="btn btn-coral">Request this service
+          <svg class="i" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+        <a href="#portfolio-design" class="btn btn-line">View portfolio</a>
+      </div>
+    </div>
+    <div class="stage">
+      <div class="scene" role="img" aria-label="Photo editing software layout with a poster being designed">
+        <div class="ps-win">
+          <div class="ps-bar"><i></i><i></i><i></i><span>poster_final.psd</span></div>
+          <div class="ps-body">
+            <div class="ps-tools"><b class="on"></b><b></b><b></b><b></b><b></b></div>
+            <div class="ps-canvas">
+              <div class="ps-art">
+                <div class="ps-box"></div>
+                <div class="ps-dot"></div>
+                <div class="ps-text"><span></span><span></span></div>
+              </div>
+              <div class="ps-cursor"></div>
+            </div>
+            <div class="ps-layers"><p class="la"></p><p></p><p></p><p></p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="block">
+    <div class="head rv"><div><div class="kicker">Options</div><h2>Design services</h2></div><p>Choose one piece or a full set.</p></div>
+    <div class="grid">
+      <div class="card rv"><div class="ico c1"><svg class="i" viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 7h8M8 11h8M8 15h5"/></svg></div><h3>Posters and flyers</h3><p>Event, academic and promotional posters with clear hierarchy.</p></div>
+      <div class="card rv"><div class="ico c2"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="12" cy="12" r="4"/></svg></div><h3>Social media</h3><p>Instagram, Facebook and LinkedIn posts and stories that match your brand.</p></div>
+      <div class="card rv"><div class="ico c4"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18"/></svg></div><h3>Logo and brand kit</h3><p>Logo concepts, colour palette and fonts for a consistent identity.</p></div>
+    </div>
+  </section>
+  <section class="block white" id="portfolio-design">
+    <div class="head rv"><div><div class="kicker">Portfolio</div><h2>Recent designs</h2></div><p>Replace these with your own design files.</p></div>
+    <div class="works">
+      <div class="work rv" style="--g:linear-gradient(135deg,#FF5B3A,#FFC83D)"><div class="thumb" data-label="Poster"></div><div class="info"><small>Poster</small><h4>Campus event poster</h4></div></div>
+      <div class="work rv" style="--g:linear-gradient(135deg,#3556F5,#7D93FF)"><div class="thumb" data-label="Social"></div><div class="info"><small>Social media</small><h4>Product launch series</h4></div></div>
+      <div class="work rv" style="--g:linear-gradient(135deg,#20C490,#FFC83D)"><div class="thumb" data-label="Branding"></div><div class="info"><small>Branding</small><h4>Cafe identity kit</h4></div></div>
+      <div class="work rv" style="--g:linear-gradient(135deg,#FF8A6B,#3556F5)"><div class="thumb" data-label="Poster"></div><div class="info"><small>Poster</small><h4>Music night poster</h4></div></div>
+      <div class="work rv" style="--g:linear-gradient(135deg,#FFC83D,#20C490)"><div class="thumb" data-label="Social"></div><div class="info"><small>Social media</small><h4>Fashion story set</h4></div></div>
+      <div class="work rv" style="--g:linear-gradient(135deg,#7D93FF,#FF5B3A)"><div class="thumb" data-label="Branding"></div><div class="info"><small>Branding</small><h4>Studio logo concepts</h4></div></div>
+    </div>
+  </section>
+  <div class="cta rv"><div><h2>Need a design that stands out?</h2><p>Tell us what you need and get a fixed quote before we start.</p></div><a href="#contact" class="btn">Get a quote</a></div>
+</main>
+
+<!-- ============ AMAZON ============ -->
+<main class="view" id="view-amazon">
+  <section class="hero">
+    <div class="rv">
+      <div class="kicker">Service 03</div>
+      <h1>Amazon listings that make people buy.</h1>
+      <p class="lead">Main images, infographics and A+ banners that explain your product clearly. Upload ready, in Amazon sizes.</p>
+      <div class="actions">
+        <a href="#contact" class="btn btn-coral">Request this service
+          <svg class="i" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+        <a href="#portfolio-amazon" class="btn btn-line">See listings</a>
+      </div>
+    </div>
+    <div class="stage">
+      <div class="scene" role="img" aria-label="An Amazon product listing with images and bullet points appearing">
+        <div class="amz-card">
+          <div class="amz-main">
+            <div class="amz-prod"></div>
+            <span class="amz-tag">Main image</span>
+          </div>
+          <div class="amz-thumbs"><i class="t1"></i><i class="t2"></i><i class="t3"></i></div>
+          <div class="amz-info">
+            <i class="ln w1"></i>
+            <i class="ln w2"></i>
+            <div class="amz-stars"><i></i><i></i><i></i><i></i><i></i></div>
+            <i class="amz-price"></i>
+            <ul><li></li><li></li><li></li></ul>
+            <span class="amz-cart"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="block">
+    <div class="head rv"><div><div class="kicker">Package</div><h2>What you get</h2></div><p>Every listing is checked against Amazon image guidelines.</p></div>
+    <div class="grid">
+      <div class="card rv"><div class="ico c3"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="M21 15l-5-5L5 21"/></svg></div><h3>Main image</h3><p>Clean white background, correct size and colour corrected product photo.</p></div>
+      <div class="card rv"><div class="ico c2"><svg class="i" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg></div><h3>Infographics</h3><p>Feature callouts, dimensions and benefits that answer buyer questions fast.</p></div>
+      <div class="card rv"><div class="ico c1"><svg class="i" viewBox="0 0 24 24"><path d="M12 2l3 7h7l-5.5 4.5L18 21l-6-4-6 4 1.5-7.5L2 9h7z"/></svg></div><h3>A+ banners</h3><p>Brand story banners that build trust and support higher average order value.</p></div>
+    </div>
+  </section>
+  <section class="block white" id="portfolio-amazon">
+    <div class="head rv"><div><div class="kicker">Samples</div><h2>Listing examples</h2></div><p>Replace these with your own listing screenshots.</p></div>
+    <div class="works">
+      <div class="work rv" style="--g:linear-gradient(135deg,#3556F5,#20C490)"><div class="thumb" data-label="Main image"></div><div class="info"><small>Main image</small><h4>Kitchen gadget set</h4></div></div>
+      <div class="work rv" style="--g:linear-gradient(135deg,#FFC83D,#FF5B3A)"><div class="thumb" data-label="Infographic"></div><div class="info"><small>Infographic</small><h4>Skincare features</h4></div></div>
+      <div class="work rv" style="--g:linear-gradient(135deg,#7D93FF,#FFC83D)"><div class="thumb" data-label="A+ banner"></div><div class="info"><small>A+ banner</small><h4>Home decor story</h4></div></div>
+    </div>
+  </section>
+  <div class="cta rv"><div><h2>Launch your listing with confidence</h2><p>Send your product details for a fixed quote and delivery date.</p></div><a href="#contact" class="btn">Get a quote</a></div>
+</main>
+
+<!-- ============ WEBSITES ============ -->
+<main class="view" id="view-web">
+  <section class="hero">
+    <div class="rv">
+      <div class="kicker">Service 04</div>
+      <h1>Websites that load fast and look good.</h1>
+      <p class="lead">Portfolios, landing pages and online stores on WordPress, Shopify or custom code. You get a site you can update yourself.</p>
+      <div class="actions">
+        <a href="#contact" class="btn btn-coral">Request this service
+          <svg class="i" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+        <a href="#portfolio-web" class="btn btn-line">See projects</a>
+      </div>
+    </div>
+    <div class="stage">
+      <div class="scene" role="img" aria-label="A website wireframe turning into a finished design, with a cursor clicking a button">
+        <div class="ux-win">
+          <div class="ux-bar"><i></i><i></i><i></i></div>
+          <div class="ux-page">
+            <div class="ux-nav"><b style="--c:var(--ink)"></b><span></span><span></span><span></span></div>
+            <div class="ux-hero">
+              <div class="ux-h1" style="--c:var(--coral)"></div>
+              <div class="ux-h2"></div>
+              <div class="ux-cta" style="--c:var(--cobalt)"></div>
+            </div>
+            <div class="ux-cards">
+              <div style="--c:var(--coral)"></div>
+              <div style="--c:var(--cobalt)"></div>
+              <div style="--c:var(--mint)"></div>
+            </div>
+            <div class="ux-row"><div class="ux-tog"><span></span></div><div class="ux-bar2"></div></div>
+          </div>
+          <div class="ux-cur"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="block">
+    <div class="head rv"><div><div class="kicker">Platforms</div><h2>Pick what fits your project</h2></div><p>We recommend the platform that matches your goal and budget.</p></div>
+    <div class="grid">
+      <div class="card rv"><div class="ico c2"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg></div><h3>WordPress</h3><p>Blogs, business sites and portfolios with a simple dashboard for edits.</p></div>
+      <div class="card rv"><div class="ico c3"><svg class="i" viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18M16 10a4 4 0 0 1-8 0"/></svg></div><h3>Shopify</h3><p>Online stores with product pages, checkout and payment setup.</p></div>
+      <div class="card rv"><div class="ico c1"><svg class="i" viewBox="0 0 24 24"><path d="M16 18l6-6-6-6"/><path d="M8 6l-6 6 6 6"/></svg></div><h3>Custom code</h3><p>Hand coded HTML, CSS and JavaScript for full control and speed.</p></div>
+    </div>
+  </section>
+  <section class="block white" id="portfolio-web">
+    <div class="head rv"><div><div class="kicker">Projects</div><h2>Selected websites</h2></div><p>Replace these with screenshots and live links.</p></div>
+    <div class="works">
+      <div class="work rv" style="--g:linear-gradient(135deg,#3556F5,#7D93FF)"><div class="thumb" data-label="Portfolio"></div><div class="info"><small>Portfolio</small><h4>Designer portfolio</h4></div></div>
+      <div class="work rv" style="--g:linear-gradient(135deg,#FF5B3A,#FF8A6B)"><div class="thumb" data-label="Shopify"></div><div class="info"><small>Shopify</small><h4>Boutique online store</h4></div></div>
+      <div class="work rv" style="--g:linear-gradient(135deg,#20C490,#FFC83D)"><div class="thumb" data-label="WordPress"></div><div class="info"><small>WordPress</small><h4>Consultancy website</h4></div></div>
+    </div>
+  </section>
+  <div class="cta rv"><div><h2>Ready to go live?</h2><p>Share your goals and we will recommend a platform and a price.</p></div><a href="#contact" class="btn">Get a quote</a></div>
+</main>
+
+<!-- ============ 3D ============ -->
+<main class="view" id="view-3d">
+  <section class="hero">
+    <div class="rv">
+      <div class="kicker">Service 05</div>
+      <h1>3D renders for your portfolio and presentations.</h1>
+      <p class="lead">Product models, props, scenes and short animations made in Blender. Send a reference image and we will match it.</p>
+      <div class="actions">
+        <a href="#contact" class="btn btn-coral">Request this service
+          <svg class="i" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+        <a href="#portfolio-3d" class="btn btn-line">See renders</a>
+      </div>
+    </div>
+    <div class="stage">
+      <div class="scene" role="img" aria-label="A Blender style modelling view where a cube is built step by step">
+        <div class="bl-win">
+          <div class="bl-top"><span class="on">Modeling</span><span>Shading</span><span>Animation</span></div>
+          <div class="bl-view">
+            <svg viewBox="0 0 300 220" aria-hidden="true">
+              <g class="bl-faces">
+                <polygon class="f1" points="110,90 190,90 190,170 110,170"/>
+                <polygon class="f2" points="110,90 190,90 230,50 150,50"/>
+                <polygon class="f3" points="190,90 230,50 230,130 190,170"/>
+              </g>
+              <g class="bl-edges">
+                <line pathLength="1" style="animation-delay:0.0s" x1="110" y1="90" x2="190" y2="90"/>
+                <line pathLength="1" style="animation-delay:0.15s" x1="190" y1="90" x2="190" y2="170"/>
+                <line pathLength="1" style="animation-delay:0.3s" x1="190" y1="170" x2="110" y2="170"/>
+                <line pathLength="1" style="animation-delay:0.45s" x1="110" y1="170" x2="110" y2="90"/>
+                <line pathLength="1" style="animation-delay:0.6s" x1="150" y1="50" x2="230" y2="50"/>
+                <line pathLength="1" style="animation-delay:0.75s" x1="230" y1="50" x2="230" y2="130"/>
+                <line pathLength="1" style="animation-delay:0.9s" x1="230" y1="130" x2="150" y2="130"/>
+                <line pathLength="1" style="animation-delay:1.05s" x1="150" y1="130" x2="150" y2="50"/>
+                <line pathLength="1" style="animation-delay:1.2s" x1="110" y1="90" x2="150" y2="50"/>
+                <line pathLength="1" style="animation-delay:1.35s" x1="190" y1="90" x2="230" y2="50"/>
+                <line pathLength="1" style="animation-delay:1.5s" x1="190" y1="170" x2="230" y2="130"/>
+                <line pathLength="1" style="animation-delay:1.65s" x1="110" y1="170" x2="150" y2="130"/>
+              </g>
+            </svg>
+          </div>
+          <div class="bl-side"><i></i><i></i><i></i><i></i></div>
+          <div class="bl-time"><span class="bl-head"></span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="block">
+    <div class="head rv"><div><div class="kicker">Capabilities</div><h2>From one object to a full scene</h2></div><p>Choose the level of detail your project needs.</p></div>
+    <div class="grid">
+      <div class="card rv"><div class="ico c2"><svg class="i" viewBox="0 0 24 24"><path d="M12 2l9 5v10l-9 5-9-5V7z"/><path d="M3 7l9 5 9-5M12 12v10"/></svg></div><h3>3D modelling</h3><p>Clean, stylised or detailed models for products, props and concepts.</p></div>
+      <div class="card rv"><div class="ico c4"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18"/><path d="M3 12h18"/></svg></div><h3>Materials and light</h3><p>Textures, studio lighting and camera setup for polished final renders.</p></div>
+      <div class="card rv"><div class="ico c1"><svg class="i" viewBox="0 0 24 24"><polygon points="6 4 20 12 6 20 6 4"/></svg></div><h3>Animation</h3><p>Short loops or cinematic clips, delivered as MP4 or image sequences.</p></div>
+    </div>
+  </section>
+  <section class="block white" id="portfolio-3d">
+    <div class="head rv"><div><div class="kicker">Renders</div><h2>Recent 3D work</h2></div><p>Replace these with your own renders.</p></div>
+    <div class="works">
+      <div class="work rv" style="--g:linear-gradient(135deg,#FF5B3A,#7D93FF)"><div class="thumb" data-label="Product"></div><div class="info"><small>Product</small><h4>Wireless earbuds render</h4></div></div>
+      <div class="work rv" style="--g:linear-gradient(135deg,#FFC83D,#3556F5)"><div class="thumb" data-label="Scene"></div><div class="info"><small>Scene</small><h4>Studio interior</h4></div></div>
+      <div class="work rv" style="--g:linear-gradient(135deg,#20C490,#FF5B3A)"><div class="thumb" data-label="Animation"></div><div class="info"><small>Animation</small><h4>Logo reveal loop</h4></div></div>
+    </div>
+  </section>
+  <div class="cta rv"><div><h2>Bring your idea into 3D</h2><p>Send your references or sketch and we will quote within 24 hours.</p></div><a href="#contact" class="btn">Get a quote</a></div>
+</main>
+
+<footer>
+  <div>
+    <div class="logo"><span class="mark">O</span>OVEXA <span>COMMERCE</span></div>
+    <p>Creative and web services for students and small businesses.</p>
+  </div>
+  <div>
+    <h5>Services</h5>
+    <ul>
+      <li><a href="#art">Art work</a></li>
+      <li><a href="#design">Graphic design</a></li>
+      <li><a href="#amazon">Amazon listings</a></li>
+      <li><a href="#web">Websites</a></li>
+      <li><a href="#3d">Blender 3D</a></li>
+    </ul>
+  </div>
+  <div>
+    <h5>Contact</h5>
+    <ul>
+      <li><a href="mailto:info@example.com">info@example.com</a></li>
+      <li><a href="tel:+920000000000">+92 000 0000000</a></li>
+      <li>Rawalpindi, Pakistan</li>
+    </ul>
+  </div>
+  <div>
+    <h5>Follow</h5>
+    <ul>
+      <li><a href="https://www.instagram.com/ovexacommerce" target="_blank" rel="noopener" class="social"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>Instagram</a></li>
+      <li><a href="https://wa.me/920000000000" target="_blank" rel="noopener" class="social"><svg class="i brand" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>WhatsApp</a></li>
+    </ul>
+  </div>
+  <div class="copy">&copy; 2026 OVEXA COMMERCE. All rights reserved.</div>
+</footer>
+
+<a href="https://wa.me/920000000000" class="wa" target="_blank" rel="noopener">
+  <svg class="i brand" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
+  <span>WhatsApp us</span>
+</a>
+
+<script>
+(function () {
+  document.documentElement.classList.add('js');
+
+  // Ink trail cursor, magnetic buttons and context labels (mouse devices only)
+  if (window.matchMedia('(hover:hover) and (pointer:fine)').matches) {
+    document.body.classList.add('has-cursor');
+
+    var canvas = document.getElementById('ink');
+    var ctx = canvas.getContext('2d');
+    var label = document.getElementById('curLabel');
+    var inks = ['#FF5B3A', '#FFC83D', '#3556F5', '#20C490'];
+    var trail = [];
+    var mx = window.innerWidth / 2, my = window.innerHeight / 2;
+    var lx = mx, ly = my;
+    var LIFE = 700;
+
+    function resize() {
+      var dpr = window.devicePixelRatio || 1;
+      canvas.width = window.innerWidth * dpr;
+      canvas.height = window.innerHeight * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    resize();
+    window.addEventListener('resize', resize);
+
+    window.addEventListener('mousemove', function (e) {
+      mx = e.clientX; my = e.clientY;
+      trail.push({ x: mx, y: my, t: performance.now() });
+      if (trail.length > 160) trail.shift();
+    });
+
+    // Labels for context
+    var labelFor = [
+      ['.work', 'View'],
+      ['.card', 'Open'],
+      ['.btn', 'Go'],
+      ['nav a', 'Go'],
+      ['footer a', 'Visit']
+    ];
+    function currentLabel(el) {
+      if (!el || !el.closest) return null;
+      if (el.closest('input,textarea,select')) return null;
+      for (var i = 0; i < labelFor.length; i++) {
+        if (el.closest(labelFor[i][0])) return labelFor[i][1];
+      }
+      return null;
+    }
+    document.addEventListener('mouseover', function (e) {
+      var text = currentLabel(e.target);
+      if (text) {
+        label.textContent = text;
+        label.classList.add('on');
+      } else {
+        label.classList.remove('on');
+      }
+    });
+    document.addEventListener('mouseout', function (e) {
+      if (!e.relatedTarget || !currentLabel(e.relatedTarget)) label.classList.remove('on');
+    });
+
+    // Magnetic buttons: they lean toward the cursor
+    document.querySelectorAll('.btn').forEach(function (btn) {
+      btn.addEventListener('mousemove', function (e) {
+        var r = btn.getBoundingClientRect();
+        var dx = (e.clientX - (r.left + r.width / 2)) * 0.22;
+        var dy = (e.clientY - (r.top + r.height / 2)) * 0.3;
+        btn.style.transform = 'translate(' + dx + 'px,' + dy + 'px)';
+      });
+      btn.addEventListener('mouseleave', function () {
+        btn.style.transform = '';
+      });
+    });
+
+    // Draw the trail: colour changes over time, width and opacity fade with age
+    (function frame(now) {
+      trail = trail.filter(function (p) { return now - p.t < LIFE; });
+      ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      for (var i = 1; i < trail.length; i++) {
+        var a = trail[i - 1], b = trail[i];
+        var k = 1 - (now - b.t) / LIFE;
+        ctx.globalAlpha = Math.max(0, k) * 0.85;
+        ctx.strokeStyle = inks[Math.floor(b.t / 140) % inks.length];
+        ctx.lineWidth = 2 + 12 * k;
+        ctx.beginPath();
+        ctx.moveTo(a.x, a.y);
+        ctx.lineTo(b.x, b.y);
+        ctx.stroke();
+      }
+      ctx.globalAlpha = 1;
+
+      // Label follows the cursor with a slight delay
+      lx += (mx - lx) * 0.25;
+      ly += (my - ly) * 0.25;
+      label.style.left = lx + 'px';
+      label.style.top = (ly - 34) + 'px';
+
+      requestAnimationFrame(frame);
+    })(performance.now());
+  }
+
+  // Spotlight on service cards
+  document.querySelectorAll('.svc').forEach(function (card) {
+    card.addEventListener('mousemove', function (e) {
+      var r = card.getBoundingClientRect();
+      card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+      card.style.setProperty('--my', (e.clientY - r.top) + 'px');
+    });
+  });
+
+  // Scroll reveal
+  var io = ('IntersectionObserver' in window) ? new IntersectionObserver(function (entries) {
+    entries.forEach(function (en) {
+      if (en.isIntersecting) { en.target.classList.add('show'); io.unobserve(en.target); }
+    });
+  }, { threshold: 0.1 }) : null;
+
+  // Hash router: each page is a view, plus in-page anchors
+  var menuBtn = document.getElementById('menuBtn');
+  var nav = document.getElementById('nav');
+  menuBtn.addEventListener('click', function () { nav.classList.toggle('open'); });
+
+  function route() {
+    var name = (location.hash || '#home').slice(1);
+    var view = document.getElementById('view-' + name);
+    var jumpTo = null;
+    if (!view) {
+      var anchor = document.getElementById(name);
+      if (anchor) { view = anchor.closest('.view'); jumpTo = anchor; }
+    }
+    if (!view) { view = document.getElementById('view-home'); }
+
+    var pageName = view.id.replace('view-', '');
+    document.querySelectorAll('.view').forEach(function (v) { v.classList.remove('active'); });
+    view.classList.add('active');
+    document.querySelectorAll('nav a[data-route]').forEach(function (a) {
+      a.classList.toggle('active', a.getAttribute('data-route') === pageName);
+    });
+    nav.classList.remove('open');
+
+    if (jumpTo) {
+      setTimeout(function () { jumpTo.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 40);
+    } else {
+      window.scrollTo(0, 0);
+    }
+
+    document.querySelectorAll('.view.active .rv').forEach(function (el) {
+      el.classList.remove('show');
+      if (io) io.observe(el); else el.classList.add('show');
+    });
+  }
+  window.addEventListener('hashchange', route);
+  route();
+
+  // Contact form (demo until a form service is connected)
+  var form = document.getElementById('contactForm');
+  if (form) {
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      alert('Thank you. Your request has been received. We will reply within 24 hours.');
+      form.reset();
+    });
+  }
+})();
+</script>
+</body>
+</html>
