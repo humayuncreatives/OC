@@ -80,9 +80,19 @@ nav a.pill:hover{background:var(--ink)}
 .hero{min-height:88vh;display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:56px;padding:130px 7% 80px;position:relative}
 .hero.short{min-height:auto;padding-bottom:40px}
 .tag{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;background:var(--white);border:1px solid var(--line);font-size:.82rem;font-weight:600;color:var(--ink);margin-bottom:24px}
-.tag b{width:8px;height:8px;border-radius:50%;background:var(--mint);display:inline-block}
+.tag b{width:8px;height:8px;border-radius:50%;background:var(--mint);display:inline-block;position:relative}
+.tag b::after{content:"";position:absolute;inset:-4px;border-radius:50%;background:var(--mint);opacity:.45;animation:tagPulse 2.2s ease-out infinite}
+@keyframes tagPulse{0%{transform:scale(.8);opacity:.55}70%,100%{transform:scale(2.2);opacity:0}}
 .hero h1{font-size:clamp(2.6rem,5.2vw,4.6rem);margin-bottom:22px}
-.hero h1 mark{background:linear-gradient(transparent 62%,var(--sun) 62%);color:inherit;padding:0 4px}
+.hero h1 mark{background:linear-gradient(transparent 62%,var(--sun) 62%) no-repeat 0 100%;background-size:100% 100%;color:inherit;padding:0 4px}
+#view-home.active .hero .tag{animation:heroRise .7s var(--ease) .05s both}
+#view-home.active .hero h1{animation:heroRise .75s var(--ease) .14s both}
+#view-home.active .hero h1 mark{animation:markSweep .85s var(--ease) .5s both}
+#view-home.active .hero .lead{animation:heroRise .75s var(--ease) .24s both}
+#view-home.active .hero .actions{animation:heroRise .75s var(--ease) .34s both}
+#view-home.active .hero .perks{animation:heroRise .75s var(--ease) .44s both}
+@keyframes heroRise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+@keyframes markSweep{from{background-size:0% 100%}to{background-size:100% 100%}}
 .lead{font-size:1.08rem;max-width:540px;margin-bottom:34px}
 .actions{display:flex;gap:14px;flex-wrap:wrap}
 .perks{display:flex;gap:26px;flex-wrap:wrap;margin-top:40px;font-size:.9rem;font-weight:500;color:var(--ink)}
@@ -142,31 +152,17 @@ svg.brand{fill:currentColor;stroke:none}
 @media (max-width:1000px){.scene{height:330px;max-width:360px}}
 @keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
 
-/* Hand holding a phone, website scrolling on screen */
-.hand-scene{animation:handMove 6s ease-in-out infinite}
-@keyframes handMove{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-14px) rotate(2deg)}}
-.phone{position:absolute;left:50%;top:14px;width:200px;height:370px;margin-left:-100px;background:#16161D;border-radius:34px;padding:11px;box-shadow:0 30px 60px rgba(22,22,29,.28);z-index:1}
-.screen{position:relative;width:100%;height:100%;border-radius:25px;overflow:hidden;background:#fff}
-.reel{animation:reel 16s linear infinite}
-@keyframes reel{from{transform:translateY(0)}to{transform:translateY(-50%)}}
-.pg{padding:14px 12px 10px}
-.pnav{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
-.pnav b{width:44px;height:8px;border-radius:4px;background:var(--ink)}
-.pnav span{width:16px;height:8px;border-radius:4px;background:var(--line)}
-.phero{background:var(--coral);border-radius:14px;padding:16px 14px;margin-bottom:10px}
-.phero i{display:block;height:8px;border-radius:4px;background:#fff;margin-bottom:7px}
-.phero i:nth-child(2){width:72%}
-.phero i:nth-child(3){width:50%;margin-bottom:12px}
-.phero em{display:block;width:70px;height:20px;border-radius:10px;background:var(--ink)}
-.pgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
-.pgrid div{height:64px;border-radius:12px;background:var(--cobalt)}
-.pgrid div:nth-child(2){background:var(--sun)}
-.pgrid div:nth-child(3){background:var(--mint)}
-.pgrid div:nth-child(4){background:#FF8A6B}
-.plist i{display:block;height:8px;border-radius:4px;background:var(--line);margin-bottom:8px}
-.plist i:nth-child(2){width:80%}
-.plist i:nth-child(3){width:60%;margin-bottom:12px}
-.hand-svg{position:absolute;left:50%;bottom:-6px;width:300px;height:230px;margin-left:-150px;z-index:2;overflow:visible}
+/* Full-bleed Editorial Photo Hero Background */
+#view-home .hero{position:relative;overflow:hidden;grid-template-columns:1fr;min-height:92vh}
+#view-home .hero-content{position:relative;z-index:1;max-width:600px}
+.hero-bg{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.hero-bg img{width:100%;height:100%;object-fit:cover;object-position:right center;display:block;transform:scale(1.03);animation:kenBurns 18s ease-in-out infinite alternate;will-change:transform}
+.hero-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(246,243,238,.94) 0%,rgba(246,243,238,.82) 38%,rgba(246,243,238,.18) 66%,transparent 100%)}
+@keyframes kenBurns{0%{transform:scale(1.02) translate3d(0,0,0)}100%{transform:scale(1.08) translate3d(-1.2%,-.8%,0)}}
+
+@media (prefers-reduced-motion:reduce){
+  .tag b::after,.hero-bg img,#view-home.active .hero *{animation:none !important;transition:none !important}
+}
 
 /* Easel with canvas being painted */
 .easel-scene::after{content:"";position:absolute;left:50%;bottom:22px;width:280px;height:22px;margin-left:-140px;border-radius:50%;background:rgba(22,22,29,.14);filter:blur(5px)}
@@ -420,7 +416,10 @@ footer .social svg.i{width:18px;height:18px}
   nav a{padding:14px 16px;background:var(--white)}
   nav a.pill{margin:6px 0 0;text-align:center}
   .menu-btn{display:flex}
-  .hero{grid-template-columns:1fr;padding-top:120px;gap:10px}
+  .hero{grid-template-columns:1fr;padding-top:120px;gap:18px}
+  #view-home .hero{min-height:auto;padding-bottom:64px}
+  .hero-bg img{object-position:72% center}
+  .hero-bg::after{background:linear-gradient(180deg,rgba(246,243,238,.92) 0%,rgba(246,243,238,.84) 65%,rgba(246,243,238,.65) 100%)}
   .stage{height:330px}
   .block{padding:76px 6%}
   .cta{grid-template-columns:1fr;margin:0 5% 80px;padding:50px 28px}
@@ -459,7 +458,10 @@ footer .social svg.i{width:18px;height:18px}
 <!-- ============ HOME ============ -->
 <main class="view active" id="view-home">
   <section class="hero">
-    <div>
+    <div class="hero-bg" aria-hidden="true">
+      <img src="images/hero-studio.jpg" alt="">
+    </div>
+    <div class="hero-content">
       <div class="tag"><b></b> Now taking student projects</div>
       <h1>Good work for your project, <mark>at a student price.</mark></h1>
       <p class="lead">Art, graphic design, Amazon listings, websites and 3D renders. We handle the work so you can focus on submitting on time.</p>
@@ -472,28 +474,6 @@ footer .social svg.i{width:18px;height:18px}
         <span><svg class="i" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>Student rates</span>
         <span><svg class="i" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>Quick turnaround</span>
         <span><svg class="i" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>Revisions included</span>
-      </div>
-    </div>
-    <div class="stage">
-      <div class="scene hand-scene" role="img" aria-label="A hand holding a phone with a website scrolling on the screen">
-        <div class="phone">
-          <div class="screen">
-            <div class="reel">
-              <div class="pg">
-                <div class="pnav"><b></b><span></span><span></span></div>
-                <div class="phero"><i></i><i></i><i></i><em></em></div>
-                <div class="pgrid"><div></div><div></div><div></div><div></div></div>
-                <div class="plist"><i></i><i></i><i></i><i></i></div>
-              </div>
-              <div class="pg">
-                <div class="pnav"><b></b><span></span><span></span></div>
-                <div class="phero"><i></i><i></i><i></i><em></em></div>
-                <div class="pgrid"><div></div><div></div><div></div><div></div></div>
-                <div class="plist"><i></i><i></i><i></i><i></i></div>
-              </div>
-            </div>
-          </div>
-        </div>
       </div>
     </div>
   </section>
