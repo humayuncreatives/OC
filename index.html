@@ -1082,16 +1082,27 @@ footer .social svg.i{width:18px;height:18px}
     emailjs.init({ publicKey: '1WnG5ED7oOvA1hb1w' });
     form.addEventListener('submit', function (e) {
       e.preventDefault();
+      function val(field) {
+        var el = form.querySelector('[name="' + field + '"]');
+        return el ? el.value : '';
+      }
       var btn = form.querySelector('button[type="submit"]');
       var label = btn.textContent;
       btn.disabled = true;
       btn.textContent = 'Sending...';
-      emailjs.sendForm('service_dtusn1g', 'template_j9s3ncp', form)
+      emailjs.send('service_dtusn1g', 'template_j9s3ncp', {
+        name: val('name'),
+        email: val('email'),
+        phone: val('phone'),
+        service: val('service'),
+        details: val('details')
+      })
         .then(function () {
           alert('Thank you. Your request has been sent. We will reply within 24 hours.');
           form.reset();
-        }, function () {
-          alert('Something went wrong. Please try again or message us on WhatsApp.');
+        }, function (err) {
+          console.error('EmailJS error:', err);
+          alert('Email could not be sent. Status: ' + (err && err.status) + '. Reason: ' + (err && err.text));
         })
         .finally(function () {
           btn.disabled = false;
