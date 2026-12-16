@@ -390,6 +390,20 @@ footer ul a:hover{color:var(--sun)}
 .social{display:inline-flex;align-items:center;gap:10px}
 footer .social svg.i{width:18px;height:18px}
 
+/* Message popup */
+.modal{position:fixed;inset:0;z-index:10000;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(22,22,29,.45);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+.modal.open{display:flex;animation:fadeIn .3s var(--ease)}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.modal-card{background:var(--white);border-radius:24px;padding:38px 34px;max-width:420px;width:100%;text-align:center;box-shadow:0 30px 80px rgba(22,22,29,.3);animation:popIn .45s var(--ease)}
+@keyframes popIn{from{opacity:0;transform:translateY(16px) scale(.96)}to{opacity:1;transform:none}}
+.modal-icon{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;margin:0 auto 20px}
+.modal-icon svg{width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.modal-icon.ok{background:var(--mint-soft);color:#12906A}
+.modal-icon.err{background:var(--coral-soft);color:var(--coral)}
+.modal-card h3{font-size:1.4rem;margin-bottom:10px}
+.modal-card p{margin-bottom:26px}
+.modal-card .btn{min-width:150px}
+
 /* Reveal, only when JS runs */
 .js .rv{opacity:0;transform:translateY(24px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
 .js .rv.show{opacity:1;transform:none}
@@ -919,6 +933,15 @@ footer .social svg.i{width:18px;height:18px}
   <span>WhatsApp us</span>
 </a>
 
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal-card">
+    <div class="modal-icon" id="modalIcon"></div>
+    <h3 id="modalTitle"></h3>
+    <p id="modalText"></p>
+    <button type="button" class="btn btn-coral" id="modalClose">Done</button>
+  </div>
+</div>
+
 <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
 <script>
 (function () {
@@ -1076,6 +1099,23 @@ footer .social svg.i{width:18px;height:18px}
   window.addEventListener('hashchange', route);
   route();
 
+  // Message popup
+  var modal = document.getElementById('modal');
+  var modalIcon = document.getElementById('modalIcon');
+  var OK_ICON = '<svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>';
+  var ERR_ICON = '<svg viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></svg>';
+  function openModal(ok, title, text) {
+    modalIcon.className = 'modal-icon ' + (ok ? 'ok' : 'err');
+    modalIcon.innerHTML = ok ? OK_ICON : ERR_ICON;
+    document.getElementById('modalTitle').textContent = title;
+    document.getElementById('modalText').textContent = text;
+    modal.classList.add('open');
+  }
+  function closeModal() { modal.classList.remove('open'); }
+  document.getElementById('modalClose').addEventListener('click', closeModal);
+  modal.addEventListener('click', function (e) { if (e.target === modal) closeModal(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeModal(); });
+
   // Contact form, sent through EmailJS
   var form = document.getElementById('contactForm');
   if (form && window.emailjs) {
@@ -1098,11 +1138,11 @@ footer .social svg.i{width:18px;height:18px}
         details: val('details')
       })
         .then(function () {
-          alert('Thank you. Your request has been sent. We will reply within 24 hours.');
+          openModal(true, 'Request sent', 'Thank you. We have received your project and will reply within 24 hours.');
           form.reset();
         }, function (err) {
           console.error('EmailJS error:', err);
-          alert('Email could not be sent. Status: ' + (err && err.status) + '. Reason: ' + (err && err.text));
+          openModal(false, 'Not sent', 'Something went wrong. Please try again, or message us on WhatsApp.');
         })
         .finally(function () {
           btn.disabled = false;
